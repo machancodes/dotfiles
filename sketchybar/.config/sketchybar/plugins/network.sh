@@ -1,34 +1,35 @@
 #!/bin/bash
 
-# 1. Fetch network stats (runs for 1 second)
-# netstat -w1 outputs a header, then the total, then the interval line.
-# We want the last line (the 1-second interval).
-STATS=$(netstat -w1 -I en0 | sed -n '3p')
+# Compares byte counters with the previous run instead of blocking on netstat -w1
+IFACE=$(route -n get default 2>/dev/null | awk '/interface:/ {print $2}')
+STATE="${TMPDIR:-/tmp}/sketchybar_network"
 
-# 2. Extract Down and Up (Columns 3 and 6)
-DOWN=$(echo $STATS | awk '{print $3}')
-UP=$(echo $STATS | awk '{print $6}')
+if [ -z "$IFACE" ]; then
+  sketchybar --set network.down label="--" --set network.up label="--"
+  exit 0
+fi
 
-function human_readable() {
-    local bytes=$1
-    local precision=$2
-    
-    # Using KiB, MiB, etc.
-    if [ "$bytes" -ge 1073741824 ]; then
-        printf "%.*f GiB" "$precision" "$(bc -l <<< "$bytes / 1073741824")"
-    elif [ "$bytes" -ge 1048576 ]; then
-        printf "%.*f MiB" "$precision" "$(bc -l <<< "$bytes / 1048576")"
-    elif [ "$bytes" -ge 1024 ]; then
-        printf "%.*f KiB" "$precision" "$(bc -l <<< "$bytes / 1024")"
-    else
-        printf "%d B" "$bytes"
-    fi
+read -r IN OUT <<< "$(netstat -ibn -I "$IFACE" | awk 'NR==2 {print $7, $10}')"
+NOW=$(date +%s)
+
+if [ -f "$STATE" ]; then
+  read -r PIFACE PIN POUT PNOW < "$STATE"
+fi
+echo "$IFACE $IN $OUT $NOW" > "$STATE"
+
+# First run, or the interface changed: nothing to compare against yet
+[ "$PIFACE" != "$IFACE" ] && exit 0
+
+ELAPSED=$(( NOW - PNOW ))
+[ "$ELAPSED" -le 0 ] && ELAPSED=1
+
+human() {
+  awk -v b="$1" 'BEGIN {
+    if (b >= 1048576) printf "%.1f MB/s", b / 1048576
+    else if (b >= 1024) printf "%.0f KB/s", b / 1024
+    else printf "%d B/s", b
+  }'
 }
 
-DOWN_FORMAT=$(human_readable $DOWN 1)
-UP_FORMAT=$(human_readable $UP 1)
-
-# 3. Update Sketchybar
-# Ensure network.down and network.up exist in your sketchybarrc!
-sketchybar --set network.down label="⬇ $DOWN_FORMAT/s" \
-           --set network.up   label="⬆ $UP_FORMAT/s"
+sketchybar --set network.down label="$(human $(( (IN - PIN) / ELAPSED )))" \
+           --set network.up   label="$(human $(( (OUT - POUT) / ELAPSED )))"

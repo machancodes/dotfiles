@@ -1,5 +1,19 @@
 #!/bin/bash
 
+case "$SENDER" in
+  mouse.scrolled)
+    osascript -e "set volume output volume (output volume of (get volume settings) + $(( SCROLL_DELTA * 5 )))"
+    exit 0
+    ;;
+  mouse.clicked)
+    osascript -e "set volume output muted (not output muted of (get volume settings))"
+    MUTED=$(osascript -e "output muted of (get volume settings)")
+    [ "$MUTED" = "true" ] && sketchybar --set "$NAME" icon="󰝟" label="muted"
+    [ "$MUTED" = "false" ] && sketchybar --trigger volume_change INFO="$(osascript -e 'output volume of (get volume settings)')"
+    exit 0
+    ;;
+esac
+
 # The volume_change event supplies a $INFO variable with the current percentage.
 if [ "$SENDER" = "volume_change" ]; then
   VOLUME="$INFO"
@@ -21,11 +35,7 @@ if [ "$SENDER" = "volume_change" ]; then
   esac
 
   # Update SketchyBar
-  # Added padding to prevent the "too close" look we discussed earlier
   sketchybar --set "$NAME" \
     icon="$ICON" \
-    label="$VOLUME%" \
-    icon.padding_left=10 \
-    icon.padding_right=5 \
-    label.padding_right=10
+    label="$VOLUME%"
 fi

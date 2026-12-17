@@ -2,7 +2,5 @@
 
 sketchybar --add item battery right                        \
            --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
-            icon.padding_left=10 \
-            icon.padding_right=5 \
-            label.padding_right=10 \
+                   click_script="open x-apple.systempreferences:com.apple.Battery-Settings.extension" \
            --subscribe battery system_woke power_source_change

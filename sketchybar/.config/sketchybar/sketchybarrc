@@ -13,14 +13,18 @@ source "$SCRIPTS_DIR/default.sh"
 #-----Left-Items-----#
 source "$ITEMS_DIR/spaces.sh"
 source "$ITEMS_DIR/chevron.sh"
-# source "$ITEMS_DIR/packages.sh"
+source "$ITEMS_DIR/yabai.sh"
 
 #-----Right-Items-----#
 source "$ITEMS_DIR/clock.sh"
+source "$ITEMS_DIR/camera.sh"
+source "$ITEMS_DIR/weather.sh"
 source "$ITEMS_DIR/volume.sh"
 source "$ITEMS_DIR/battery.sh"
 source "$ITEMS_DIR/wifi.sh"
 source "$ITEMS_DIR/sys_stats.sh"
+source "$ITEMS_DIR/network.sh"
+source "$ITEMS_DIR/packages.sh"
 #
 
 

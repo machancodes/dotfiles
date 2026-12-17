@@ -1,36 +1,38 @@
 #!/bin/bash
 
-#-----Colors-----#
-$BAR_COLOR="#0x000000"
-$SPACE_BACKGROUND="0x99000000"
-$WHITE="#ffffff"
-$BLACK="#000000"
-$GREY="#80808080"
-$CYAN="#00ffff"
-$BLUE="#0000ff"
+#-----Catppuccin Mocha-----#
+# https://catppuccin.com/palette
+export CRUST=0xff11111b
+export MANTLE=0xff181825
+export BASE=0xff1e1e2e
+export SURFACE0=0xff313244
+export SURFACE1=0xff45475a
+export OVERLAY0=0xff6c7086
+export SUBTEXT0=0xffa6adc8
+export TEXT=0xffcdd6f4
 
-$COLOR_BACKGROUND=0xe01d2021
-$COLOR_FOREGROUND=0xe0fbf1c7
+export MAUVE=0xffcba6f7
+export LAVENDER=0xffb4befe
+export PINK=0xfff5c2e7
+export RED=0xfff38ba8
+export PEACH=0xfffab387
+export YELLOW=0xfff9e2af
+export GREEN=0xffa6e3a1
+export TEAL=0xff94e2d5
+export SAPPHIRE=0xff74c7ec
+export BLUE=0xff89b4fa
 
-$COLOR_ACCENT=0xe0d65d0e
-$COLOR_ACCENT_BRIGHT=0xe0fe8019
+#-----Roles-----#
+export TRANSPARENT=0x00000000
+export BAR_COLOR=$TRANSPARENT
+export PILL_COLOR=0xe6181825 # mantle, slightly translucent
+export ACCENT=$MAUVE
+export PILL_BORDER=$ACCENT
 
-$COLOR_BLACK=0xe0282828
-$COLOR_RED=0xe0cc241d
-$COLOR_GREEN=0xe098971a
-$COLOR_YELLOW=0xe0d79921
-$COLOR_BLUE=0xe0458588
-$COLOR_MAGENTA=0xe0b16286
-$COLOR_CYAN=0xe0689d6a
-$COLOR_WHITE=0xe0a89984
-
-$COLOR_BLACK_BRIGHT=0xe0928374
-$COLOR_RED_BRIGHT=0xe0fb4934
-$COLOR_GREEN_BRIGHT=0xe0b8bb26
-$COLOR_YELLOW_BRIGHT=0xe0fabd2f
-$COLOR_BLUE_BRIGHT=0xe083a598
-$COLOR_MAGENTA_BRIGHT=0xe0d3869b
-$COLOR_CYAN_BRIGHT=0xe08ec07c
-$COLOR_WHITE_BRIGHT=0xe0ebdbb2
-
-
+# Names older scripts still refer to
+export WHITE=$TEXT
+export BLACK=$CRUST
+export GREY=$OVERLAY0
+export CYAN=$SAPPHIRE
+export BACKGROUND=$PILL_COLOR
+export SPACE_BACKGROUND=$SURFACE0

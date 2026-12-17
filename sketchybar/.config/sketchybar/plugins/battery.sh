@@ -15,27 +15,27 @@ fi
 case "${PERCENTAGE}" in
   9[0-9]|100) 
     ICON="󰁹" # Full
-    ICON_COLOR="0xff98fb98" 
+    ICON_COLOR="0xffa6e3a1" 
     ;;
   [7-8][0-9]) 
     ICON="󰂀" # High
-    ICON_COLOR="0xffffffff" 
+    ICON_COLOR="0xffcdd6f4" 
     ;;
   [5-6][0-9]) 
     ICON="󰁾" # Mid
-    ICON_COLOR="0xffffffff" 
+    ICON_COLOR="0xffcdd6f4" 
     ;;
   [3-4][0-9]) 
     ICON="󰁼" # Low-Mid
-    ICON_COLOR="0xffffea00" 
+    ICON_COLOR="0xfff9e2af" 
     ;;
   [1-2][0-9]) 
     ICON="󰁻" # Low
-    ICON_COLOR="0xffff5700" 
+    ICON_COLOR="0xfffab387" 
     ;;
   *) 
     ICON="󰂃" # Critical
-    ICON_COLOR="0xff960019" 
+    ICON_COLOR="0xfff38ba8" 
     ;;
 esac
 
@@ -43,12 +43,12 @@ esac
 if [ -n "$CHARGING" ]; then
   ICON="⚡︎"
   # Optional: Keep the green color when charging
-  ICON_COLOR="0xff98fb98" 
+  ICON_COLOR="0xffa6e3a1" 
 fi
 
 # Override color if Low Power Mode is active
 if [ "$LOWPOWER" -eq 1 ]; then
-  ICON_COLOR="0xffffff00"
+  ICON_COLOR="0xfff9e2af"
 fi
 
 # Update SketchyBar

@@ -56,7 +56,7 @@ export ICONS_VOLUME=(󰸈 󰕿 󰖀 󰕾)
 export ICONS_BATTERY=(󰂎 󰁺 󰁻 󰁼 󰁽 󰁾 󰁿 󰂀 󰂁 󰂂 󰁹)
 export ICONS_BATTERY_CHARGING=(󰢟 󰢜 󰂆 󰂇 󰂈 󰢝 󰂉 󰢞 󰂊 󰂋 󰂅)
 
-Rxport ICON_SWAP=󰁯
+export ICON_SWAP=󰁯
 export ICON_RAM=󰓅
 export ICON_DISK=󰋊 # disk utility
 export ICON_CPU=󰘚
